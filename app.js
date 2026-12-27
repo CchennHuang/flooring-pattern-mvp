@@ -184,7 +184,7 @@
   function applyI18n() {
     const dict = FLOOR_DATA.i18n[state.lang];
     document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
-    document.title = `${BRAND.name} (${state.lang === "zh" ? "暂定名 · 内部演示" : "Working Title · Internal Demo"})`;
+    document.title = `${BRAND.name} (${state.lang === "zh" ? "内部演示" : "Internal Demo"})`;
     $("brandWordmark").textContent = BRAND.name;
     $("langToggleBtn").textContent = state.lang === "zh" ? "EN" : "中文";
     document.querySelectorAll("[data-i18n]").forEach((el) => {

@@ -1,8 +1,8 @@
 /* Play-First Engineered Wood Marquetry & Parquet Data (PRD v1.1) */
 
-// Working placeholder brand constant — formal brand naming will follow brand_naming SOP separately
+// Brand constant
 const BRAND = {
-  name: "PARQUETA",
+  name: "INLAYIST Wood",
   subtitleEn: "Engineered Marquetry & Parquet Concept Tool (Internal Demo)",
   subtitleZh: "多层复合艺术拼花概念工具（内部演示版）"
 };
@@ -330,7 +330,7 @@ const FLOOR_DATA = {
 
   i18n: {
     en: {
-      demoBadge: "Working Title · Internal Demo",
+      demoBadge: "Internal Demo",
       tagline: "Engineered Marquetry & Parquet Concept Tool",
       viewUnit: "Unit",
       viewFloor: "Full Floor",
@@ -382,7 +382,7 @@ const FLOOR_DATA = {
       step2Btn: "2. Copy Prompt for Flow / Midjourney",
       drawerEyebrow: "INTERNAL DEMO · DRAFT PRICING & SPEC PENDING FACTORY VERIFICATION",
       drawerTitle: "Make this floor real",
-      internalDemoBanner: "<strong>Internal Demo Draft:</strong> Working title, illustrative wood palette, 15/4mm thickness, ~$85 / ~$149–$209 sample estimates, $/m² ranges, dispatch timelines, order-credit and breakage terms are unverified reference placeholders pending factory &amp; freight verification. No live checkout or server submission is connected.",
+      internalDemoBanner: "<strong>Internal Demo Draft:</strong> Illustrative wood palette, 15/4mm thickness, ~$85 / ~$149–$209 sample estimates, $/m² ranges, dispatch timelines, order-credit and breakage terms are unverified reference placeholders pending factory &amp; freight verification. No live checkout or server submission is connected.",
       copy: "Copy",
       tier1Kicker: "01 · TOUCH & FINISH (DRAFT SPEC)",
       tier1Title: "Material Swatch Box",
@@ -428,7 +428,7 @@ const FLOOR_DATA = {
       receiptEyebrow: "INTERNAL DEMO PAYLOAD · NOT SUBMITTED · NO PAYMENT"
     },
     zh: {
-      demoBadge: "暂定名 · 内部演示",
+      demoBadge: "内部演示",
       tagline: "多层复合艺术拼花概念工具",
       viewUnit: "单模块",
       viewFloor: "满铺通铺",
@@ -480,7 +480,7 @@ const FLOOR_DATA = {
       step2Btn: "2. 复制提示词 (Flow / Midjourney)",
       drawerEyebrow: "内部演示草案 · 价格/厚度/交付条款均待常州工厂核实",
       drawerTitle: "定制申请与方案预览",
-      internalDemoBanner: "<strong>内部演示声明：</strong>当前暂定品牌名、14 种示意木色、15/4mm 厚度、~$85 / ~$149–$209 样品估算、每平米参考价、发货时效、抵扣与破损补发条款均未经工厂及货代实盘核实，仅供内部与工厂评审；未接入真实支付与后端提交。",
+      internalDemoBanner: "<strong>内部演示声明：</strong>当前 14 种示意木色、15/4mm 厚度、~$85 / ~$149–$209 样品估算、每平米参考价、发货时效、抵扣与破损补发条款均未经工厂及货代实盘核实，仅供内部与工厂评审；未接入真实支付与后端提交。",
       copy: "复制",
       tier1Kicker: "01 · 确认木色与涂装手感（草案规格）",
       tier1Title: "材质色卡盒 (Swatch Box)",

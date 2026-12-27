@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PARQUETA (Working Title · Internal Demo) — Engineered Parquet Pattern Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=veneer4" />
+</head>
+<body>
+  <!-- Minimal Top Studio Bar -->
+  <header class="top-bar">
+    <div class="top-left">
+      <div class="brand-lockup">
+        <span class="brand-emblem" aria-hidden="true"></span>
+        <span class="brand-wordmark" id="brandWordmark">PARQUETA</span>
+        <span class="demo-pill" data-i18n="demoBadge">Working Title · Internal Demo</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-tagline" data-i18n="tagline">Engineered Marquetry &amp; Parquet Concept Tool</span>
+      </div>
+    </div>
+
+    <div class="top-center">
+      <div class="view-capsule" role="tablist" aria-label="View Mode">
+        <button class="view-btn" data-view="unit" role="tab" aria-selected="false" data-i18n="viewUnit">Unit</button>
+        <button class="view-btn active" data-view="floor" role="tab" aria-selected="true" data-i18n="viewFloor">Full Floor</button>
+        <button class="view-btn" data-view="inroom" role="tab" aria-selected="false" data-i18n="viewInRoom">AI Room Render Kit</button>
+      </div>
+    </div>
+
+    <div class="top-right">
+      <button id="shareBtn" class="ghost-btn" title="Copy shareable design link">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M10.5 3.5L13 6L10.5 8.5M13 6H6.5C4.6 6 3 7.6 3 9.5V12.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-i18n="share">Share</span>
+      </button>
+      <button id="exportBtn" class="ghost-btn" title="Export seamless PBR textures & spec card">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 2.5V10M8 10L5.2 7.2M8 10L10.8 7.2M2.5 12.5H13.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-i18n="exportTexture">Export Texture</span>
+      </button>
+      <button id="themeToggleBtn" class="icon-btn" title="Switch Light / Dark Gallery">
+        <svg id="themeIcon" width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="3.2" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5V3M8 13V14.5M1.5 8H3M13 8H14.5M3.4 3.4L4.5 4.5M11.5 11.5L12.6 12.6M12.6 3.4L11.5 4.5M4.5 11.5L3.4 12.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+      </button>
+      <button id="langToggleBtn" class="lang-btn" title="Switch English / Chinese">中文</button>
+    </div>
+  </header>
+
+  <!-- Main Workspace (Flex stack on <=960px, full-bleed floating on >960px) -->
+  <main class="studio-stage" id="studioStage">
+    <!-- Left Rail (Desktop floating / Mobile compact single-row horizontal strip) -->
+    <aside class="preset-rail" id="presetRail" aria-label="Design Studio Rail">
+      <div class="rail-header">
+        <div class="mode-switch" role="tablist">
+          <button class="mode-tab active" data-mode="presets" role="tab" aria-selected="true" data-i18n="modePresets">Presets</button>
+          <button class="mode-tab" data-mode="blank" role="tab" aria-selected="false" data-i18n="modeBlank">Blank Canvas</button>
+        </div>
+        <button id="railCollapseBtn" class="rail-collapse" title="Toggle Panel">‹</button>
+      </div>
+
+      <!-- Mode 1: 8 Presets -->
+      <div class="rail-scroll" id="presetRailBody">
+        <div class="preset-group">
+          <div class="preset-group-label" data-i18n="groupMarquetry">Curved Marquetry</div>
+          <div class="preset-list" id="marquetryPresets"></div>
+        </div>
+        <div class="preset-group">
+          <div class="preset-group-label" data-i18n="groupClassic">Classic Parquet</div>
+          <div class="preset-list" id="classicPresets"></div>
+        </div>
+      </div>
+
+      <!-- Mode 2: Blank Canvas Free Co-Creation -->
+      <div class="rail-scroll hidden" id="blankRailBody">
+        <div class="blank-actions-row">
+          <button id="drawCurveBtn" class="draw-curve-btn" title="Draw smooth freehand marquetry curve">
+            <span>〰</span>
+            <span data-i18n="drawCurve">Draw Curve</span>
+          </button>
+          <button id="autoSketchBtn" class="blank-mini-btn" title="Generate editable artistic starter">
+            <span>✦</span>
+            <span data-i18n="autoSketch">Auto Sketch</span>
+          </button>
+        </div>
+
+        <div class="blank-block">
+          <div class="preset-group-label" data-i18n="symmetryLabel">Symmetry</div>
+          <div class="sym-seg" id="symmetryToggle">
+            <button class="sym-opt active" data-sym="4x">4× Mirror</button>
+            <button class="sym-opt" data-sym="8x">8× Radial</button>
+            <button class="sym-opt" data-sym="1x">1×</button>
+          </div>
+        </div>
+
+        <div class="blank-block">
+          <div class="preset-group-label" data-i18n="elementsLabel">Inlay Elements (Click)</div>
+          <div class="element-grid" id="elementGrid"></div>
+        </div>
+
+        <div class="blank-block">
+          <div class="preset-group-label" data-i18n="guidesLabel">Guides &amp; Snap</div>
+          <div class="snap-row">
+            <button id="snapEdgeBtn" class="snap-chip active" data-i18n="snapEdge">Corner / Edge</button>
+            <button id="snapDiagBtn" class="snap-chip active" data-i18n="snapDiag">45° Diag</button>
+          </div>
+        </div>
+
+        <div class="blank-footer-row">
+          <button id="undoBtn" class="blank-mini-btn" title="Undo (Ctrl/Cmd+Z)">↶ <span data-i18n="undo">Undo</span></button>
+          <button id="clearCanvasBtn" class="blank-mini-btn danger" title="Clear all shapes">✕ <span data-i18n="clear">Clear</span></button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Interactive Canvas (Unit & Full Floor modes) -->
+    <div class="canvas-layer" id="canvasLayer">
+      <canvas id="floorCanvas" width="1440" height="900"></canvas>
+
+      <!-- Mobile/Tablet Collapsible Micro-Controls Trigger (hidden on >960px) -->
+      <button id="mobileControlsToggle" class="mobile-controls-trigger" aria-expanded="false">
+        <span data-i18n="controlsBtn">Specs</span>
+        <span id="mobileControlsSummary" class="mc-summary">AB · Bevel · M</span>
+      </button>
+
+      <!-- Micro-Controls (Desktop floating top-right / Mobile collapsible popover) -->
+      <div class="micro-controls" id="microControls">
+        <!-- 1. Wood Grade (Strictly AB vs ABCD) -->
+        <div class="micro-pill" title="Wood Grade (Factory Standard: AB or ABCD)">
+          <span class="micro-label" data-i18n="gradeLabel">Grade</span>
+          <div class="micro-seg" id="gradeToggle">
+            <button class="m-opt active" data-grade="AB">AB</button>
+            <button class="m-opt" data-grade="ABCD">ABCD</button>
+          </div>
+        </div>
+
+        <!-- 2. Edge / Seam -->
+        <div class="micro-pill" title="Micro-bevel or Brass Inlay Seam">
+          <span class="micro-label" data-i18n="seamLabel">Seam</span>
+          <div class="micro-seg" id="seamToggle">
+            <button class="m-opt active" data-seam="bevel" data-i18n="seamBevel">Bevel</button>
+            <button class="m-opt" data-seam="brass" data-i18n="seamBrass">2mm Brass</button>
+          </div>
+        </div>
+
+        <!-- 3. Module Scale -->
+        <div class="micro-pill" title="Module / Plank Scale">
+          <span class="micro-label" data-i18n="scaleLabel">Scale</span>
+          <div class="micro-seg" id="scaleToggle">
+            <button class="m-opt" data-scale="compact" data-i18n="scaleS">S</button>
+            <button class="m-opt active" data-scale="standard" data-i18n="scaleM">M</button>
+            <button class="m-opt" data-scale="grand" data-i18n="scaleL">L</button>
+          </div>
+        </div>
+
+        <!-- Conditional Chevron Angle (only visible for Chevron in Presets mode) -->
+        <div class="micro-pill hidden" id="chevronAnglePill">
+          <span class="micro-label" data-i18n="angleLabel">Angle</span>
+          <div class="micro-seg" id="angleToggle">
+            <button class="m-opt active" data-angle="45">45°</button>
+            <button class="m-opt" data-angle="60">60°</button>
+          </div>
+        </div>
+
+        <!-- Ruler + Curated Palette / Sketch -->
+        <div class="micro-pill compact-actions">
+          <button id="rulerToggleBtn" class="m-icon-btn active" title="Toggle physical scale bar">1m</button>
+          <button id="shufflePaletteBtn" class="m-icon-btn" title="Curated palette inspiration">✦</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Room Render Kit Layer (External AI Pattern + Prompt Export — NOT an in-app renderer) -->
+    <section class="inroom-layer hidden" id="inroomLayer" aria-label="AI Room Render Kit">
+      <div class="inroom-grid">
+        <div class="inroom-visual-card">
+          <div class="inroom-scene-tabs" id="inroomSceneTabs"></div>
+          <div class="inroom-preview-box">
+            <canvas id="inroomPatternPreview" width="640" height="480"></canvas>
+            <div class="inroom-caption">
+              <span class="inroom-badge" id="inroomSceneLabel">London Mayfair Residence</span>
+              <span id="inroomRecipeSummary">Botanical Rosette · Grade AB · 600×600mm</span>
+            </div>
+          </div>
+          <div class="inroom-workflow-note" data-i18n="inroomExternalNote">
+            External AI workflow only (no built-in room renderer): download the pattern PNG and paste the prompt into Google Flow, Midjourney, or Nano Banana. AI-generated visuals are conceptual only — real dimensions, wood grain, and color must be verified manually against physical samples.
+          </div>
+        </div>
+
+        <div class="inroom-prompt-card">
+          <span class="eyebrow" data-i18n="inroomEyebrow">EXTERNAL AI RENDER KIT (NOT AN IN-APP RENDERER)</span>
+          <h2 data-i18n="inroomHeading">Export pattern + prompt for external AI tools</h2>
+          <p class="inroom-sub" data-i18n="inroomDesc">
+            Use your clean 1600px seamless tile PNG alongside a tailored architectural prompt in external AI image tools (Flow / Midjourney / Nano Banana). Results are conceptual previews and require manual verification before fabrication.
+          </p>
+
+          <div class="inroom-step">
+            <div class="step-head">
+              <span class="step-num">01</span>
+              <strong data-i18n="step1Title">Download seamless reference tile PNG</strong>
+            </div>
+            <button id="inroomDownloadBtn" class="btn-solid full-w">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 2.5V10M8 10L5.2 7.2M8 10L10.8 7.2M2.5 12.5H13.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-i18n="step1Btn">1. Download Pattern (1600px PNG)</span>
+            </button>
+          </div>
+
+          <div class="inroom-step">
+            <div class="step-head">
+              <span class="step-num">02</span>
+              <strong data-i18n="step2Title">Copy prompt for external AI tool</strong>
+            </div>
+            <textarea id="inroomPromptBox" class="prompt-textarea" readonly rows="6"></textarea>
+            <button id="inroomCopyPromptBtn" class="btn-accent full-w">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M3 10.5V3.5C3 2.95 3.45 2.5 4 2.5H11" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+              <span data-i18n="step2Btn">2. Copy Prompt for Flow / Midjourney</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected-Element Inspector Bar (Blank Canvas mode only) -->
+    <div class="selection-bar hidden" id="selectionBar">
+      <span class="sel-tag" id="selTypeLabel">Petal</span>
+      <div class="sel-divider"></div>
+      <button id="selScaleDown" class="sel-btn" title="Smaller">−</button>
+      <span class="sel-val" id="selSizeVal">100%</span>
+      <button id="selScaleUp" class="sel-btn" title="Larger">+</button>
+      <div class="sel-divider"></div>
+      <button id="selRotLeft" class="sel-btn" title="Rotate -15°">↺</button>
+      <button id="selRotRight" class="sel-btn" title="Rotate +15°">↻</button>
+      <button id="selGrainBtn" class="sel-btn" title="Rotate wood grain 45°" data-i18n="selGrain">Grain ↻</button>
+      <div class="sel-divider"></div>
+      <button id="selAlignCorner" class="sel-btn" data-i18n="alignCorner">Corner</button>
+      <button id="selAlignDiag" class="sel-btn" data-i18n="alignDiag">45°</button>
+      <button id="selAlignCenter" class="sel-btn" data-i18n="alignCenter">Center</button>
+      <div class="sel-divider"></div>
+      <button id="selDupBtn" class="sel-btn" title="Duplicate">⧉</button>
+      <button id="selDelBtn" class="sel-btn danger" title="Delete (Backspace)">⌫</button>
+    </div>
+
+    <!-- Bottom Bar: Material Swatches + Always-Visible Reference Price & Make it real CTA -->
+    <div class="bottom-bar" id="bottomBar">
+      <div class="material-dock" id="materialDock">
+        <div class="slot-tabs" id="slotTabs" role="tablist">
+          <button class="slot-tab" data-slot="ground">
+            <span class="slot-dot" id="dotGround"></span>
+            <span data-i18n="slotGround">Ground</span>
+          </button>
+          <button class="slot-tab active" data-slot="motif">
+            <span class="slot-dot" id="dotMotif"></span>
+            <span data-i18n="slotMotif">Motif</span>
+          </button>
+          <button class="slot-tab" data-slot="accent">
+            <span class="slot-dot" id="dotAccent"></span>
+            <span data-i18n="slotAccent">Leaf / Tone</span>
+          </button>
+          <button class="slot-tab" data-slot="trim">
+            <span class="slot-dot" id="dotTrim"></span>
+            <span data-i18n="slotTrim">Rim / Inlay</span>
+          </button>
+        </div>
+        <div class="slot-tabs hidden" id="blankSlotTabs" role="tablist">
+          <button class="slot-tab" id="blankTargetGroundBtn">
+            <span class="slot-dot" id="dotBlankGround"></span>
+            <span id="blankTargetGroundLabel">Ground</span>
+          </button>
+          <button class="slot-tab active" id="blankTargetPieceBtn">
+            <span class="slot-dot" id="dotBlankPiece"></span>
+            <span id="blankTargetPieceLabel">Selected</span>
+          </button>
+        </div>
+        <div class="swatch-strip" id="swatchStrip" aria-label="Illustrative Wood & Trim Swatches"></div>
+      </div>
+
+      <!-- Always-Visible Restrained Commerce Bar (Marked as Reference Est.) -->
+      <div class="commerce-dock" id="commerceDock">
+        <div class="price-summary">
+          <span class="price-item"><span data-i18n="shortSwatch">Swatches</span> <strong>~$85*</strong></span>
+          <span class="price-sep">·</span>
+          <span class="price-item"><span data-i18n="shortPanel">1:1 Panel</span> <strong id="dockPanelPrice">~$189*</strong></span>
+          <span class="price-sep hide-sm">·</span>
+          <span class="price-item hide-sm" id="dockM2Est">~$178–$313/m²*</span>
+        </div>
+        <button id="makeItRealBtn" class="make-real-btn">
+          <span data-i18n="makeItReal">Make it real</span>
+          <span class="arrow">→</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Slide-Over Transaction Drawer ("Make it real") -->
+  <div class="drawer-backdrop hidden" id="drawerBackdrop">
+    <aside class="real-drawer" id="realDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-head">
+        <div>
+          <span class="eyebrow" data-i18n="drawerEyebrow">INTERNAL DEMO · DRAFT PRICING &amp; SPEC PENDING FACTORY VERIFICATION</span>
+          <h2 id="drawerTitle" data-i18n="drawerTitle">Make this floor real</h2>
+        </div>
+        <button id="closeDrawerBtn" class="close-btn" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="drawer-body">
+        <!-- Prominent Internal Demo / Unverified Notice (P0-3) -->
+        <div class="demo-notice-box" data-i18n="internalDemoBanner">
+          <strong>Internal Demo Draft:</strong> Working title, illustrative wood tones, 15/4mm thickness, ~$85 / ~$149–$209 sample estimates, $/m² ranges, dispatch times, order-credit and breakage terms are unverified reference placeholders pending factory &amp; freight confirmation. No live checkout or data submission is connected.
+        </div>
+
+        <!-- Live Design Recipe Summary -->
+        <div class="recipe-banner">
+          <canvas id="drawerThumb" width="112" height="112"></canvas>
+          <div class="recipe-meta">
+            <div class="recipe-sku-row">
+              <code id="drawerSku">FLR-ROSE-AB-OAK-SMK-WLN</code>
+              <button id="drawerCopySku" class="tiny-link" data-i18n="copy">Copy</button>
+            </div>
+            <strong id="drawerPatternLabel">Botanical Rosette · Curved Marquetry</strong>
+            <p id="drawerSpecLine">15mm Engineered (4mm Veneer · Ref.) · Grade AB · 600×600mm Module</p>
+          </div>
+        </div>
+
+        <!-- Tier 1: Swatch Box -->
+        <div class="tier-card">
+          <div class="tier-top">
+            <div>
+              <span class="tier-kicker" data-i18n="tier1Kicker">01 · TOUCH &amp; FINISH (DRAFT SPEC)</span>
+              <h3 data-i18n="tier1Title">Material Swatch Box</h3>
+            </div>
+            <div class="tier-price">
+              <strong>~$85*</strong>
+              <span data-i18n="shipIncl">Est. Shipped · Credit TBD</span>
+            </div>
+          </div>
+          <p class="tier-desc" data-i18n="tier1Desc">
+            Proposed format: 100×150mm illustrative wood finish cuts from your recipe, 15/4mm structure reference, trim insert, plus an AB vs ABCD wood-grade comparison card. Target dispatch 5–7 days &amp; order credit subject to factory verification.
+          </p>
+          <div class="tier-swatches" id="drawerSwatchChips"></div>
+          <button id="buySwatchBtn" class="btn-outline full-w" data-i18n="tier1Btn">Preview Swatch Request Payload (Demo)</button>
+        </div>
+
+        <!-- Tier 2: 1:1 Pattern Panel -->
+        <div class="tier-card">
+          <div class="tier-top">
+            <div>
+              <span class="tier-kicker" data-i18n="tier2Kicker">02 · VERIFY JOINERY &amp; PRECISION (DRAFT SPEC)</span>
+              <h3 data-i18n="tier2Title">1:1 Assembled Pattern Panel</h3>
+            </div>
+            <div class="tier-price">
+              <strong id="tier2Price">~$189*</strong>
+              <span data-i18n="shipIncl">Est. Shipped · Credit TBD</span>
+            </div>
+          </div>
+          <p class="tier-desc" data-i18n="tier2Desc">
+            Proposed format: an assembled sample panel (450×450mm or 1 full 600×600mm module — final size pending factory confirmation) to verify bevel depth, curved marquetry tolerances, and grain alignment. Target lead time 7–12 days (unverified).
+          </p>
+          <button id="buyPanelBtn" class="btn-outline full-w" data-i18n="tier2Btn">Preview 1:1 Panel Request Payload (Demo)</button>
+        </div>
+
+        <!-- Tier 3: Project Quote & Bespoke Art Marquetry -->
+        <div class="tier-card featured">
+          <div class="tier-top">
+            <div>
+              <span class="tier-kicker" data-i18n="tier3Kicker">03 · PROJECT VOLUME &amp; BESPOKE ARTWORK</span>
+              <h3 data-i18n="tier3Title">Project Quote Spec Builder (Demo)</h3>
+            </div>
+            <div class="tier-price">
+              <strong data-i18n="freeLabel">Free</strong>
+              <span data-i18n="reply24h">Reference Estimate Only</span>
+            </div>
+          </div>
+
+          <!-- Area + Waste Calculator -->
+          <div class="calc-box">
+            <div class="calc-row-input">
+              <label for="netAreaInput" data-i18n="netAreaLabel">Net Floor Area</label>
+              <div class="area-input-group">
+                <input type="number" id="netAreaInput" value="60" min="10" max="20000" step="5" />
+                <button id="unitSwitchBtn" type="button" class="unit-pill-btn">m²</button>
+              </div>
+            </div>
+            <div class="calc-lines">
+              <div><span id="calcWasteLabel">Pattern overage (+18%)</span><strong id="calcWasteOut">+10.8 m²</strong></div>
+              <div><span data-i18n="atticStockLabel">Same-lot attic stock (1 box · est.)</span><strong id="calcAtticOut">+2.2 m²</strong></div>
+              <div class="calc-total"><span data-i18n="recommendedOrder">Recommended order</span><strong id="calcTotalOut">73.0 m²</strong></div>
+              <div class="calc-est"><span data-i18n="estRangeLabel">Unverified material ref. (excl. freight/duty)</span><strong id="calcMoneyOut">~$12,994 – $22,849*</strong></div>
+            </div>
+          </div>
+
+          <form id="projectQuoteForm" class="drawer-form" novalidate>
+            <div class="form-row-2">
+              <label class="field">
+                <span data-i18n="destLabel">Destination</span>
+                <select id="destSelect">
+                  <option value="uk">United Kingdom (UK)</option>
+                  <option value="au">Australia (ChAFTA 0% Duty)</option>
+                  <option value="gcc">UAE / Saudi / GCC</option>
+                  <option value="sghk">Singapore / Hong Kong</option>
+                  <option value="eu">European Union (EU)</option>
+                  <option value="cn">China Mainland</option>
+                  <option value="us">United States (Tariff Review)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span data-i18n="roleLabel">Your Role</span>
+                <select id="roleSelect">
+                  <option value="designer" data-i18n="roleDesigner">Interior Designer / Architect</option>
+                  <option value="owner" data-i18n="roleOwner">Private Homeowner</option>
+                  <option value="hospitality" data-i18n="roleHospitality">Hospitality / Commercial</option>
+                </select>
+              </label>
+            </div>
+            <div id="destNoteBox" class="dest-note hidden"></div>
+            <label class="field">
+              <span data-i18n="contactLabel">Email, WhatsApp (+phone), or WeChat ID</span>
+              <input type="text" id="contactInput" placeholder="studio@example.com or +44 7700 900123" required />
+              <span id="contactError" class="field-error hidden"></span>
+            </label>
+            <label class="check-line">
+              <input type="checkbox" id="bespokeArtCheck" />
+              <span data-i18n="bespokeArtLabel">I have custom curved floral / medallion artwork to develop (Bespoke Art Marquetry)</span>
+            </label>
+            <button type="submit" class="btn-solid full-w" data-i18n="submitQuoteBtn">Generate Demo Quote Payload (Local Only) →</button>
+            <p class="form-demo-note" data-i18n="formDemoNote">
+              Demo preview only: validates input and outputs a local JSON spec sheet for review. Does not submit an order, charge payment, or transmit personal data.
+            </p>
+          </form>
+        </div>
+
+        <!-- Delivery & Trust Guardrails (Draft Policy Pending Factory Sign-Off) -->
+        <div class="trust-box">
+          <div class="trust-title" data-i18n="trustTitle">PROPOSED DELIVERY PROTOCOL (DRAFT · PENDING FACTORY CONFIRMATION)</div>
+          <ul>
+            <li data-i18n="trust1"><strong>50% Deposit (Wire / T/T · Draft)</strong> → Manual 1:1 Shop Drawing &amp; perimeter cut map confirmation before milling.</li>
+            <li data-i18n="trust2"><strong>Dry-Lay Video Check (Draft)</strong> → Single dye-lot production with factory dry-lay video review prior to balance payment.</li>
+            <li data-i18n="trust3"><strong>Export Packaging &amp; Breakage Terms (TBD)</strong> → Moisture-sealed cartons on ISPM 15 pallets; transit breakage coverage to be finalized with factory &amp; forwarder.</li>
+            <li data-i18n="trust4"><strong>Supply-Only Site Guide</strong> → No site installation; includes bilingual NWFA 48–72h acclimation &amp; 10–15mm expansion gap reference.</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Export Texture Modal (Local Demo Preview — Honest Copy) -->
+  <div class="modal-backdrop hidden" id="exportModal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow" data-i18n="exportEyebrow">FOR SKETCHUP · V-RAY · ENSCAPE · BLENDER · REVIT</span>
+          <h3 id="exportTitle" data-i18n="exportTitle">Export Seamless Textures &amp; Spec Card</h3>
+        </div>
+        <button id="closeExportBtn" class="close-btn" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="export-thumbs">
+          <div class="thumb-item">
+            <canvas id="expDiffusePrev" width="220" height="220"></canvas>
+            <span data-i18n="diffuseLabel">Seamless Diffuse (Veneer Preview)</span>
+          </div>
+          <div class="thumb-item">
+            <canvas id="expBumpPrev" width="220" height="220"></canvas>
+            <span data-i18n="bumpLabel">Bevel &amp; Grain Bump / Height Map</span>
+          </div>
+        </div>
+
+        <div class="export-free-row">
+          <div>
+            <strong data-i18n="freeDiffuseTitle">Free 1024px Seamless Diffuse PNG</strong>
+            <p id="exportPhysNote">Physical repeat tile: 600 × 600 mm · Ready for local download.</p>
+          </div>
+          <button id="dlFreeDiffuseBtn" class="btn-outline" data-i18n="dlPngBtn">Download PNG</button>
+        </div>
+
+        <div class="export-gate-box">
+          <strong data-i18n="proPackTitle">2048px Full PBR Pack + Printable Spec Card (Demo Gate Preview)</strong>
+          <p data-i18n="proPackDesc">Enter a valid email format to preview the planned studio unlock flow and download 2048px Diffuse + 2048px Bump + Spec Sheet locally. Demo only — no email is saved or sent to any server.</p>
+          <form id="pbrGateForm" class="gate-form" novalidate>
+            <input type="email" id="pbrEmailInput" placeholder="architect@studio.com" required />
+            <button type="submit" class="btn-accent" data-i18n="unlockBtn">Preview Unlock (Local)</button>
+          </form>
+          <span id="pbrEmailError" class="field-error hidden"></span>
+          <div id="pbrUnlockedRow" class="unlocked-actions hidden">
+            <button id="dl2kDiffuseBtn" class="btn-solid btn-sm">2048px Diffuse PNG</button>
+            <button id="dl2kBumpBtn" class="btn-outline btn-sm">2048px Bump PNG</button>
+            <button id="openSpecCardBtn" class="btn-outline btn-sm" data-i18n="openSpecBtn">Printable Spec Card</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Local Demo Receipt Modal -->
+  <div class="modal-backdrop hidden" id="receiptModal">
+    <div class="modal-box compact" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow" data-i18n="receiptEyebrow">INTERNAL DEMO PAYLOAD · NOT SUBMITTED · NO PAYMENT</span>
+          <h3 id="receiptTitle">Demo Spec Payload</h3>
+        </div>
+        <button id="closeReceiptBtn" class="close-btn" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="receiptDesc" class="receipt-desc"></p>
+        <pre id="receiptJson" class="receipt-code"></pre>
+        <div class="receipt-footer">
+          <button id="copyReceiptBtn" class="btn-outline">Copy JSON</button>
+          <button id="doneReceiptBtn" class="btn-solid">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="data.js?v=veneer4"></script>
+  <script src="renderer.js?v=veneer4"></script>
+  <script src="app.js?v=veneer4"></script>
+</body>
+</html>
